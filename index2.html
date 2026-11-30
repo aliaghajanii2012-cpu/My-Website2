@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAME ZONE | دنیای گیمینگ</title>
+
+  <style>
+    :root {
+      --bg: #090d18;
+      --panel: #111a2b;
+      --panel2: #17243a;
+      --text: #f3f6ff;
+      --muted: #a8b3c9;
+      --cyan: #00e5ff;
+      --purple: #a855f7;
+      --pink: #ff3d9a;
+      --line: rgba(255,255,255,.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(168,85,247,.16), transparent 28%),
+        radial-gradient(circle at 85% 25%, rgba(0,229,255,.12), transparent 30%),
+        var(--bg);
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(9,13,24,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+      text-shadow: 0 0 18px var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .menu-btn {
+      display: none;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .hero {
+      padding: 78px 0 65px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 13px;
+      border-radius: 30px;
+      color: var(--cyan);
+      background: rgba(0,229,255,.09);
+      border: 1px solid rgba(0,229,255,.25);
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.25;
+      margin: 18px 0;
+    }
+
+    h1 strong {
+      color: var(--cyan);
+      text-shadow: 0 0 25px rgba(0,229,255,.35);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 580px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 21px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      color: #06121a;
+      background: linear-gradient(110deg,var(--cyan),#73f7ff);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: var(--panel2);
+      border: 1px solid var(--line);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.08);
+    }
+
+    .hero-art {
+      min-height: 330px;
+      border: 1px solid rgba(0,229,255,.22);
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(0,229,255,.12), rgba(168,85,247,.17)), #10192a;
+      box-shadow: 0 20px 70px rgba(0,0,0,.35);
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-art:before,
+    .hero-art:after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      width: 280px;
+      height: 280px;
+    }
+
+    .hero-art:after {
+      width: 390px;
+      height: 390px;
+    }
+
+    .controller {
+      font-size: 125px;
+      z-index: 1;
+      filter: drop-shadow(0 0 25px rgba(0,229,255,.5));
+    }
+
+    .floating {
+      position: absolute;
+      z-index: 2;
+      background: #101a2b;
+      border: 1px solid var(--line);
+      padding: 9px 13px;
+      border-radius: 12px;
+      color: var(--cyan);
+      font-size: 13px;
+    }
+
+    .float-one {
+      top: 17%;
+      right: 8%;
+    }
+
+    .float-two {
+      bottom: 17%;
+      left: 8%;
+      color: #d7a8ff;
+    }
+
+    section {
+      padding: 55px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: 29px;
+      margin: 0;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin: 5px 0 0;
+      font-size: 14px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(160deg, var(--panel2), var(--panel));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,229,255,.45);
+    }
+
+    .game-cover {
+      height: 155px;
+      display: grid;
+      place-items: center;
+      font-size: 58px;
+      background: linear-gradient(135deg, rgba(0,229,255,.22), rgba(168,85,247,.25));
+    }
+
+    .cover-two {
+      background: linear-gradient(135deg, rgba(255,61,154,.25), rgba(168,85,247,.25));
+    }
+
+    .cover-three {
+      background: linear-gradient(135deg, rgba(255,190,70,.2), rgba(0,229,255,.18));
+    }
+
+    .card-body {
+      padding: 17px;
+    }
+
+    .card h3 {
+      margin: 0 0 7px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--cyan);
+      font-size: 12px;
+      margin-top: 14px;
+    }
+
+    .news-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .news {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .news-icon {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(168,85,247,.16);
+      font-size: 23px;
+    }
+
+    .news p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .newsletter {
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      background: linear-gradient(120deg, rgba(0,229,255,.12), rgba(168,85,247,.17));
+      border: 1px solid rgba(0,229,255,.2);
+    }
+
+    .newsletter h2 {
+      margin: 0 0 5px;
+    }
+
+    .newsletter p {
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .form {
+      display: flex;
+      max-width: 480px;
+      margin: auto;
+      gap: 9px;
+    }
+
+    .form input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: var(--text);
+      background: #0b1220;
+      border: 1px solid var(--line);
+      outline: none;
+    }
+
+    .form input:focus {
+      border-color: var(--cyan);
+    }
+
+    #formMessage {
+      min-height: 26px;
+      color: var(--cyan);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 760px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        right: 0;
+        left: 0;
+        padding: 18px 5%;
+        background: #0b1220;
+        flex-direction: column;
+        gap: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .form {
+        flex-direction: column;
+      }
+
+      .hero-art {
+        min-height: 260px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home">GAME<span>ZONE</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">خانه</a>
+        <a href="#games">بازی‌ها</a>
+        <a href="#news">اخبار گیمینگ</a>
+        <a href="#contact">ارتباط با ما</a>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰ منو</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div>
+          <span class="tag">⚡ پایگاه گیمرها</span>
+
+          <h1>
+            وارد دنیای<br>
+            <strong>GAME ZONE</strong> شو!
+          </h1>
+
+          <p>
+            اینجا دنیای بازی‌هاست؛ از ماجراجویی و مسابقه‌ای گرفته تا
+            رقابت‌های آنلاین. بازی بعدی موردعلاقه‌ات رو پیدا کن و با
+            دنیای گیم همراه شو.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="#games">دیدن بازی‌ها</a>
+            <a class="btn btn-secondary" href="#news">آخرین خبرها</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="تصویر دسته بازی">
+          <span class="floating float-one">LEVEL UP +1</span>
+          <div class="controller">🎮</div>
+          <span class="floating float-two">READY PLAYER?</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="games">
+      <div class="container">
+
+        <div class="section-head">
+          <div>
+            <h2>🎯 بازی‌های پیشنهادی</h2>
+            <p>چند سبک محبوب برای شروع ماجراجویی</p>
+          </div>
+        </div>
+
+        <div class="cards">
+
+          <article class="card">
+            <div class="game-cover">🏎️</div>
+            <div class="card-body">
+              <h3>مسابقه سرعت</h3>
+              <p>ماشین‌های جذاب، مسیرهای متنوع و رقابت برای رسیدن به خط پایان.</p>
+              <div class="meta">
+                <span>سبک: مسابقه‌ای</span>
+                <span>★ 9.2</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="game-cover cover-two">🛡️</div>
+            <div class="card-body">
+              <h3>افسانه قهرمانان</h3>
+              <p>یک ماجراجویی داستانی پر از مأموریت، کشف مکان‌های تازه و معما.</p>
+              <div class="meta">
+                <span>سبک: ماجراجویی</span>
+                <span>★ 9.5</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="game-cover cover-three">🚀</div>
+            <div class="card-body">
+              <h3>کهکشان ناشناخته</h3>
+              <p>سفر به سیاره‌های دور، کشف رازهای فضایی و ساخت پایگاه.</p>
+              <div class="meta">
+                <span>سبک: علمی‌تخیلی</span>
+                <span>★ 8.9</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="container">
+
+        <div class="section-head">
+          <div>
+            <h2>📰 از دنیای گیم</h2>
+            <p>نمونه بخش خبر؛ متن‌ها را می‌توانی با خبرهای واقعی جایگزین کنی.</p>
+          </div>
+        </div>
+
+        <div class="news-list">
+
+          <article class="news">
+            <div class="news-icon">🎮</div>
+            <div>
+              <strong>به‌روزرسانی بزرگ در راه است</strong>
+              <p>بخش خبرهای سایتت را با معرفی آپدیت‌ها و رویدادهای بازی‌ها کامل کن.</p>
+            </div>
+          </article>
+
+          <article class="news">
+            <div class="news-icon">🏆</div>
+            <div>
+              <strong>مسابقات و چالش‌های گیمرها</strong>
+              <p>اینجا می‌توانی زمان مسابقات دوستانه یا تورنمنت‌های بازی را معرفی کنی.</p>
+            </div>
+          </article>
+
+          <article class="news">
+            <div class="news-icon">🖥️</div>
+            <div>
+              <strong>راهنمای ارتقای سیستم گیمینگ</strong>
+              <p>برای بازدیدکننده‌ها مقاله‌هایی درباره قطعات کامپیوتر و تنظیمات بازی بنویس.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+
+        <div class="newsletter">
+          <h2>عضو خبرنامه GAME ZONE شو!</h2>
+          <p>ایمیل خودت را وارد کن تا نمونه پیام ثبت‌نام را ببینی.</p>
+
+          <form class="form" id="subscribeForm">
+            <input
+              type="email"
+              id="emailInput"
+              placeholder="ایمیل شما"
+              required
+            >
+
+            <button class="btn btn-primary" type="submit">
+              ثبت نام
+            </button>
+          </form>
+
+          <div id="formMessage" aria-live="polite"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 GAME ZONE — ساخته شده با HTML و CSS و JavaScript</span>
+      <span>دنیای بازی‌ها، یک‌جا 🎮</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", function () {
+      navLinks.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    const subscribeForm = document.getElementById("subscribeForm");
+    const emailInput = document.getElementById("emailInput");
+    const formMessage = document.getElementById("formMessage");
+
+    subscribeForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (emailInput.value.trim() !== "") {
+        formMessage.textContent =
+          "ثبت شد! این فقط یک فرم نمایشی است و اطلاعات جایی ارسال نمی‌شود.";
+
+        subscribeForm.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
